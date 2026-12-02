@@ -126,7 +126,11 @@ log_in(user)
 user.update_password(new_password, terminate_sessions: false)
 ```
 
+### Password Hashing
+
 The hashing algorithm can be changed at any time: existing passwords are verified with the algorithm they were hashed with and are automatically re-hashed with the configured algorithm on the next successful login.
+
+Veri stores password hashes in the user model’s `hashed_password` attribute as `prefix:encoded_hash`, where the prefix is `argon2`, `bcrypt`, `pbkdf2`, or `scrypt`. For argon2, bcrypt, and scrypt, the value after the colon is the full hash string returned by the `argon2`, `bcrypt`, and `scrypt` Ruby gems, respectively. For PBKDF2, the full stored value is `pbkdf2:<digest>$<iterations>$<key_length_in_bytes>$<base64_salt>$<base64_hash>`.
 
 ## Controller Integration
 
