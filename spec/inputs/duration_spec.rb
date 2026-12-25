@@ -22,7 +22,7 @@ RSpec.describe Veri::Inputs::Duration do
   end
 
   describe "invalid inputs" do
-    ["2 days", Veri, 123, [], {}, :foo].each do |invalid_input|
+    ["2 days", Veri, 123, [], {}, :foo, 0.seconds, -1.day, -30.minutes].each do |invalid_input|
       it_behaves_like "failed input processing", invalid_input
     end
   end

@@ -31,7 +31,7 @@ module Veri
         value,
         optional: true,
         error: Veri::ConfigurationError,
-        message: "Invalid inactive session lifetime `#{value.inspect}`, expected an instance of ActiveSupport::Duration or nil"
+        message: "Invalid inactive session lifetime `#{value.inspect}`, expected a positive ActiveSupport::Duration or nil"
       ).process
     end
 
@@ -39,7 +39,7 @@ module Veri
       @total_session_lifetime = Veri::Inputs::Duration.new(
         value,
         error: Veri::ConfigurationError,
-        message: "Invalid total session lifetime `#{value.inspect}`, expected an instance of ActiveSupport::Duration"
+        message: "Invalid total session lifetime `#{value.inspect}`, expected a positive ActiveSupport::Duration"
       ).process
     end
 
