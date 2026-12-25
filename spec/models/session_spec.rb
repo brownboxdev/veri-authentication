@@ -645,6 +645,23 @@ RSpec.describe Veri::Session do
       expect(session.tenant).to eq(original_tenant)
       expect(session.original_tenant).to be_nil
     end
+
+    context "when the session is not shapeshifted" do
+      let(:session) do
+        described_class.create!(
+          expires_at: 1.hour.from_now,
+          authenticatable: user,
+          hashed_token: "foo",
+          last_seen_at: Time.current,
+          tenant:
+        )
+      end
+
+      it "raises an error and keeps the session unchanged" do
+        expect { subject }.to raise_error(Veri::Error, "Session is not shapeshifted")
+        expect(session.reload).to have_attributes(authenticatable: user, tenant:)
+      end
+    end
   end
 
   describe "#identity" do
