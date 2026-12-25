@@ -88,7 +88,7 @@ module Veri
 
       log_out
 
-      cookies.signed["veri_return_path"] = { value: request.fullpath, expires: 15.minutes.from_now } if request.get? && request.format.html?
+      cookies.signed["veri_return_path"] = { value: request.fullpath, expires: 15.minutes.from_now, httponly: true, secure: request.ssl? } if request.get? && request.format.html?
 
       when_unauthenticated
     end
