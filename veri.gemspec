@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Minimal cookie-based authentication library for Ruby on Rails"
   spec.description = "Minimal cookie-based authentication for Rails applications with multi-tenancy support and granular session management"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.3", "< 4.1"
+  spec.required_ruby_version = ">= 3.3", "< 4.2"
 
   spec.files = [
     "veri.gemspec", "README.md", "CHANGELOG.md", "LICENSE.txt"
