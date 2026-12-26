@@ -1,3 +1,16 @@
+## v3.0.1
+
+### Bugs
+
+- Fixed `to_true_identity` failing with an unclear error when the session is not shapeshifted
+- Fixed session lifetime configuration accepting zero and negative durations
+
+### Misc
+
+- Added support for Ruby 4.1
+- Set `httponly` and `secure` flags on the return path cookie
+- Dropped unnecessary Rails dependencies
+
 ## v3.0.0
 
 ### Breaking

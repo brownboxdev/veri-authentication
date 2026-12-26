@@ -43,6 +43,21 @@ RSpec.describe DummyController, type: :controller do
       expect(controller.return_path).to eq(request.fullpath)
     end
 
+    it "sets httponly and secure flags on the return path cookie" do
+      request.env["HTTPS"] = "on"
+      get :index
+      cookie = controller.send(:cookies).instance_variable_get(:@set_cookies)["veri_return_path"]
+      expect(cookie[:httponly]).to be true
+      expect(cookie[:secure]).to be true
+    end
+
+    it "does not set the secure flag on the return path cookie over HTTP" do
+      get :index
+      cookie = controller.send(:cookies).instance_variable_get(:@set_cookies)["veri_return_path"]
+      expect(cookie[:httponly]).to be true
+      expect(cookie[:secure]).to be false
+    end
+
     it "does not set the return path when request format is not HTML" do
       get :index, format: :json
       expect(controller.return_path).to be_nil

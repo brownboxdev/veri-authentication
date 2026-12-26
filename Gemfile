@@ -5,13 +5,16 @@ gemspec
 rails_version = ENV.fetch("RAILS_VERSION", "~> 8.1")
 database_url = ENV.fetch("DATABASE_URL", "")
 
+gem "actionpack", rails_version
+gem "activerecord", rails_version
+gem "activesupport", rails_version
 gem "argon2"
 gem "bcrypt"
 gem "byebug"
 gem "database_cleaner-active_record"
 gem "json"
 gem "pg" if database_url.start_with?("postgres")
-gem "rails", rails_version
+gem "railties", rails_version
 gem "rake"
 gem "rspec"
 gem "rspec-rails"

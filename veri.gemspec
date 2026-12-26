@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Minimal cookie-based authentication library for Ruby on Rails"
   spec.description = "Minimal cookie-based authentication for Rails applications with multi-tenancy support and granular session management"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.3", "< 4.1"
+  spec.required_ruby_version = ">= 3.3", "< 4.2"
 
   spec.files = [
     "veri.gemspec", "README.md", "CHANGELOG.md", "LICENSE.txt"
@@ -24,9 +24,12 @@ Gem::Specification.new do |spec|
 
   spec.require_paths = ["lib"]
 
+  spec.add_dependency "actionpack", ">= 8.1", "< 8.2"
+  spec.add_dependency "activerecord", ">= 8.1", "< 8.2"
+  spec.add_dependency "activesupport", ">= 8.1", "< 8.2"
   spec.add_dependency "argon2", "~> 2.0"
   spec.add_dependency "bcrypt", "~> 3.0"
-  spec.add_dependency "rails", ">= 8.1", "< 8.2"
+  spec.add_dependency "railties", ">= 8.1", "< 8.2"
   spec.add_dependency "scrypt", "~> 3.0"
   spec.add_dependency "user_agent_parser", "~> 2.0"
 end

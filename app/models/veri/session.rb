@@ -91,6 +91,8 @@ module Veri
     end
 
     def to_true_identity
+      raise Veri::Error, "Session is not shapeshifted" unless shapeshifted?
+
       update!(
         shapeshifted_at: nil,
         authenticatable: original_authenticatable,

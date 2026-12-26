@@ -53,7 +53,18 @@ RSpec.describe Veri do
         it "raises an error" do
           expect { described_class.configure { _1.inactive_session_lifetime = "invalid" } }.to raise_error(
             Veri::ConfigurationError,
-            "Invalid inactive session lifetime `\"invalid\"`, expected an instance of ActiveSupport::Duration or nil"
+            "Invalid inactive session lifetime `\"invalid\"`, expected a positive ActiveSupport::Duration or nil"
+          )
+        end
+
+        it "raises an error for zero or negative durations" do
+          expect { described_class.configure { _1.inactive_session_lifetime = 0.seconds } }.to raise_error(
+            Veri::ConfigurationError,
+            "Invalid inactive session lifetime `0 seconds`, expected a positive ActiveSupport::Duration or nil"
+          )
+          expect { described_class.configure { _1.inactive_session_lifetime = -1.day } }.to raise_error(
+            Veri::ConfigurationError,
+            "Invalid inactive session lifetime `-1 days`, expected a positive ActiveSupport::Duration or nil"
           )
         end
       end
@@ -62,7 +73,18 @@ RSpec.describe Veri do
         it "raises an error" do
           expect { described_class.configure { _1.total_session_lifetime = 10 } }.to raise_error(
             Veri::ConfigurationError,
-            "Invalid total session lifetime `10`, expected an instance of ActiveSupport::Duration"
+            "Invalid total session lifetime `10`, expected a positive ActiveSupport::Duration"
+          )
+        end
+
+        it "raises an error for zero or negative durations" do
+          expect { described_class.configure { _1.total_session_lifetime = 0.seconds } }.to raise_error(
+            Veri::ConfigurationError,
+            "Invalid total session lifetime `0 seconds`, expected a positive ActiveSupport::Duration"
+          )
+          expect { described_class.configure { _1.total_session_lifetime = -1.day } }.to raise_error(
+            Veri::ConfigurationError,
+            "Invalid total session lifetime `-1 days`, expected a positive ActiveSupport::Duration"
           )
         end
       end

@@ -51,6 +51,7 @@ jobs:
           - "3.3"
           - "3.4"
           - "4.0"
+          - "4.1"
         rails:
           - "~> 8.1.0"
 
@@ -120,7 +121,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
       - name: Bundle install
         run: bundle install
       - name: Run RSpec
